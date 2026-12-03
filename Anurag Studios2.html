@@ -39,18 +39,13 @@ em{font:italic 400 1.05em var(--fs);text-transform:none;color:var(--orange);lett
 .cur[data-s=link] .cur-ring{--d:72px}
 .cur[data-s=play] .cur-ring,.cur[data-s=drag] .cur-ring,.cur[data-s=read] .cur-ring{--d:96px;mix-blend-mode:normal;background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .cur[data-s=drag] .cur-ring{background:var(--ivory);border-color:var(--ivory)}}
-.loader{display:none;position:fixed;inset:0;z-index:200}.js .loader{display:block}
-.l-half{position:absolute;left:0;right:0;background:#000}.l-top{top:0;height:50.5%}.l-bot{bottom:0;height:50.5%}
-.l-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(24px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
-.l-meta{display:flex;justify-content:space-between;font:500 .72rem/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.l-logo{align-self:center;text-align:center;font:800 clamp(3rem,11vw,9rem)/.88 var(--fd);text-transform:uppercase;animation:flick 2.4s steps(1) infinite}
-.l-logo small{display:block;font:500 .22em/1 var(--fm);letter-spacing:.7em;margin-top:1.4em;color:var(--orange)}
-.l-logo .lw{display:inline-block;overflow:hidden;vertical-align:top}.l-logo .lw i{display:inline-block;font-style:normal}
-@keyframes flick{0%,100%{opacity:1}7%{opacity:.82}9%{opacity:1}41%{opacity:.9}43%{opacity:1}73%{opacity:.78}75%{opacity:1}}
-.l-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.l-num{font:800 clamp(4rem,14vw,11rem)/.8 var(--fd);font-variant-numeric:tabular-nums}
-.l-skip{font:600 .72rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
-.l-bar{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.loader{display:none;position:fixed;inset:0;z-index:200;background:var(--ink);place-items:center;transition:opacity .45s ease,visibility .45s}.js .loader{display:grid}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.l-in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.l-mark{font:800 1.45rem/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory)}.l-mark b{font-weight:600;opacity:.65}
+.l-track{width:136px;height:2px;background:rgba(243,236,220,.16);border-radius:2px;overflow:hidden;position:relative}
+.l-track i{position:absolute;inset:0;width:45%;background:var(--orange);animation:lslide 1s var(--ease) infinite}
+@keyframes lslide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
 /* nav + menu */
 .nav{position:fixed;top:0;left:0;right:0;z-index:140;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) 18px max(var(--gut),env(safe-area-inset-left,0px));transition:color .4s}
 .nav.on-light{color:var(--ink)}.nav.menu-on{color:var(--ivory)}
@@ -188,12 +183,10 @@ footer{background:var(--ink);padding-top:clamp(48px,6vw,88px);overflow:hidden}
 <div class="cur" id="cur" aria-hidden="true"><div class="cur-ring"><span id="curLab"></span></div></div><div class="cur-dot" id="dot" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="warp"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="4" result="n"/><feDisplacementMap id="warpmap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<div class="loader" id="loader" role="status" aria-label="Loading Anurag Studios">
- <div class="l-half l-top"></div><div class="l-half l-bot"></div><div class="l-bar" id="lbar"></div>
- <div class="l-ui">
-  <div class="l-meta"><span>Reel 01</span><span>Anurag Studios</span><span>35mm / 2.39:1</span></div>
-  <div class="l-logo" aria-hidden="true"><span class="lw"><i>Anurag</i></span><br><span class="lw"><i>Studios</i></span><small>FILM · VIDEO · POST</small></div>
-  <div class="l-foot"><div class="l-num"><span id="lnum">000</span><span style="font-size:.3em;color:var(--orange)">%</span></div><button class="l-skip" id="skip" type="button">Skip intro</button></div>
+<div class="loader" id="loader" role="status" aria-label="Loading">
+ <div class="l-in">
+  <span class="l-mark">Anurag <b>Studios</b></span>
+  <span class="l-track" aria-hidden="true"><i></i></span>
  </div>
 </div>
 <div class="curtain" id="curtain"></div>
@@ -492,20 +485,19 @@ function heroIntro(){
   .to(hf,{opacity:1,y:0,duration:1,stagger:.12,ease:'power3.out'},1.1)
   .to(nav,{opacity:1,y:0,duration:.9,ease:'power3.out'},.9)
   .add(function(){gsap.to('.hero-zoom',{scale:1.14,duration:20,ease:'sine.inOut',yoyo:true,repeat:-1})},2.8)}
-let seen=false;try{seen=!!sessionStorage.getItem('as-intro')}catch(e){}
 (function loader(){
  const L=$('#loader');
  if(!L)return;
- if(seen||reduce){L.remove();if(reduce){gsap.set([h1w,ctaW],{yPercent:0});gsap.set(hf,{opacity:1,y:0});gsap.set(nav,{opacity:1,y:0})}else heroIntro();return}
- stop();const num=$('#lnum'),bar=$('#lbar'),o={v:0};let ended=false;
- const tl=gsap.timeline({onComplete:exit});
- tl.from('.l-logo .lw i',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out'},.2)
-  .from('.l-meta,.l-foot',{opacity:0,duration:.6},.1)
-  .to(o,{v:100,duration:2.4,ease:'power2.inOut',onUpdate:function(){num.textContent=String(Math.round(o.v)).padStart(3,'0');bar.style.transform='scaleX('+o.v/100+')'}},.15);
- function exit(){if(ended)return;ended=true;try{sessionStorage.setItem('as-intro','1')}catch(e){}
-  gsap.timeline({onComplete:function(){L.remove();go()}}).to('.l-ui,.l-bar',{opacity:0,duration:.35})
-   .to('.l-top',{yPercent:-100,duration:1.1,ease:'power4.inOut'},.2).to('.l-bot',{yPercent:100,duration:1.1,ease:'power4.inOut'},.2).add(heroIntro,.5)}
- $('#skip').addEventListener('click',function(){tl.kill();num.textContent='100';exit()})
+ if(reduce){L.remove();gsap.set([h1w,ctaW],{yPercent:0});gsap.set(hf,{opacity:1,y:0});gsap.set(nav,{opacity:1,y:0});return}
+ stop();let ended=false;
+ function exit(){if(ended)return;ended=true;L.classList.add('done');go();heroIntro();setTimeout(function(){L.remove()},500)}
+ const ready=Promise.all([
+  D.readyState==='complete'?Promise.resolve():new Promise(function(r){addEventListener('load',r,{once:true})}),
+  D.fonts&&D.fonts.ready?D.fonts.ready:Promise.resolve(),
+  new Promise(function(r){setTimeout(r,350)})
+ ]);
+ const cap=new Promise(function(r){setTimeout(r,1400)});
+ Promise.race([ready,cap]).then(exit);
 })();
 /* ---------- nav, menu, page transitions ---------- */
 function setNav(v){nav.classList.toggle('on-light',v==='light')}
