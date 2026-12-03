@@ -10,7 +10,7 @@ Everything lives in a single file (`Anurag Studios2.html`) using vanilla HTML, C
 - Canvas hero animation and client marquee
 - Selected films grid with hover previews and a detail/trailer modal
 - Services list, client quotes carousel, crew strip, and journal articles
-- Contact section with one-click email copy
+- Contact section with an enquiry form (send on WhatsApp or by email) and a 15-minute call booking link
 
 ## Running locally
 
