@@ -6,7 +6,7 @@ Everything lives in a single file (`Anurag Studios2.html`) using vanilla HTML, C
 
 ## What's inside
 
-- Intro loader, full-screen menu, and custom cursor
+- Intro loader with viewfinder frame, full-screen menu, and custom cursor
 - Canvas hero animation and client marquee
 - Selected films grid with hover previews and a detail/trailer modal
 - Services list, client quotes carousel, crew strip, and journal articles
