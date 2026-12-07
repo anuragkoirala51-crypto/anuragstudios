@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/Anurag%20Studios2.html" }
+    { "source": "/", "destination": "/Anurag%20Studios.html" }
   ]
 }
