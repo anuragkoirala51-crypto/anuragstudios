@@ -2,7 +2,7 @@
 
 Portfolio and studio site for Anurag Studios, an independent film house working on features, brand films, music videos, and post-production.
 
-Everything lives in a single file (`Anurag Studios2.html`) using vanilla HTML, CSS, and JS, with GSAP, ScrollTrigger, and Lenis for smooth scrolling and animations.
+Everything lives in a single file (`Anurag Studios.html`) using vanilla HTML, CSS, and JS, with GSAP, ScrollTrigger, and Lenis for smooth scrolling and animations.
 
 ## What's inside
 
@@ -14,7 +14,7 @@ Everything lives in a single file (`Anurag Studios2.html`) using vanilla HTML, C
 
 ## Running locally
 
-Open `Anurag Studios2.html` directly in a browser, or start a local server:
+Open `Anurag Studios.html` directly in a browser, or start a local server:
 
 ```sh
 python3 -m http.server 8000
